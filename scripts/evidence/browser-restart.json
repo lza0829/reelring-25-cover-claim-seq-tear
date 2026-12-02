@@ -1,0 +1,56 @@
+{
+  "base": "http://127.0.0.1:5173",
+  "fatal": null,
+  "total": 8,
+  "passed": 8,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "重启后册面计数：活段 8、作废段 2",
+      "ok": true,
+      "detail": "living='活段（8）' void='作废段（2）'"
+    },
+    {
+      "name": "重启后活号仍为前挡 [3..8]、后挡 [1,2]",
+      "ok": true,
+      "detail": "front=[3, 4, 5, 6, 7, 8] rear=[1, 2]"
+    },
+    {
+      "name": "重启后作废栏仍是 id1/seq1、id2/seq2",
+      "ok": true,
+      "detail": "rows=2"
+    },
+    {
+      "name": "重启后作废行1落点仍是旧段 /segments/1",
+      "ok": true,
+      "detail": "http://127.0.0.1:5173/segments/1"
+    },
+    {
+      "name": "重启后旧段1的接替段仍指向 /segments/7",
+      "ok": true,
+      "detail": "/segments/7"
+    },
+    {
+      "name": "重启后作废行2落点仍是旧段 /segments/2，接替 /segments/9，索引2作废",
+      "ok": true,
+      "detail": "http://127.0.0.1:5173/segments/2"
+    },
+    {
+      "name": "重启后前挡圆盘号仍是 [7,8,3,4,5,6]",
+      "ok": true,
+      "detail": "['7', '8', '3', '4', '5', '6']"
+    },
+    {
+      "name": "重启后后挡圆盘号仍是 [1,2,—,—]",
+      "ok": true,
+      "detail": "['1', '2', '—', '—']"
+    }
+  ],
+  "screenshots": [
+    "/workspace/scripts/evidence/screenshots/restart-01-registry-void.png",
+    "/workspace/scripts/evidence/screenshots/restart-02-void-detail-id1.png",
+    "/workspace/scripts/evidence/screenshots/restart-03-void-detail-id2.png",
+    "/workspace/scripts/evidence/screenshots/restart-04-front-ring.png",
+    "/workspace/scripts/evidence/screenshots/restart-05-rear-ring.png"
+  ]
+}

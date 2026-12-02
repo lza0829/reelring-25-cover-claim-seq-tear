@@ -1,0 +1,23 @@
+# Node / 前端
+node_modules/
+frontend/dist/
+npm-debug.log*
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# 本地数据库与运行数据（评测/容器卷使用 data/，但不入库）
+data/
+*.db
+*.db-wal
+*.db-shm
+
+# 编辑器/系统
+.DS_Store
+
+# 浏览器走查本地解包依赖（setup_browser_deps.sh 产物）
+.browser-deps/

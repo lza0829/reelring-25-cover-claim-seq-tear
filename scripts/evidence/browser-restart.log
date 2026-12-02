@@ -1,0 +1,18 @@
+重启后页面复核，BASE=http://127.0.0.1:5173 env=/workspace/.browser-deps/fonts.conf
+  [PASS] 重启后册面计数：活段 8、作废段 2 — living='活段（8）' void='作废段（2）'
+  [PASS] 重启后活号仍为前挡 [3..8]、后挡 [1,2] — front=[3, 4, 5, 6, 7, 8] rear=[1, 2]
+  [PASS] 重启后作废栏仍是 id1/seq1、id2/seq2 — rows=2
+  截图 → restart-01-registry-void.png
+  [PASS] 重启后作废行1落点仍是旧段 /segments/1 — http://127.0.0.1:5173/segments/1
+  [PASS] 重启后旧段1的接替段仍指向 /segments/7 — /segments/7
+  截图 → restart-02-void-detail-id1.png
+  [PASS] 重启后作废行2落点仍是旧段 /segments/2，接替 /segments/9，索引2作废 — http://127.0.0.1:5173/segments/2
+  截图 → restart-03-void-detail-id2.png
+  [PASS] 重启后前挡圆盘号仍是 [7,8,3,4,5,6] — ['7', '8', '3', '4', '5', '6']
+  截图 → restart-04-front-ring.png
+  [PASS] 重启后后挡圆盘号仍是 [1,2,—,—] — ['1', '2', '—', '—']
+  截图 → restart-05-rear-ring.png
+
+==== 重启后页面复核：8/8 通过 ====
+报告：/workspace/scripts/evidence/browser-restart.json
+结果：重启后页面复核全部通过（绿）。

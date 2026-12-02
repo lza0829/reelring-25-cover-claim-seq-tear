@@ -1,0 +1,214 @@
+
+############################################################
+# 运行 seq_01_full_card_new_number.py
+############################################################
+  [PASS] 环规为覆盖最旧 / 每段4帧 — {'id': 1, 'frames_per_seg': 4, 'full_policy': '覆盖最旧'}
+  [PASS] 前卡槽数为 6 — slot_count=6
+  [PASS] 前挡六个槽全部已封口 — 已封口槽数=6; 0:已封口:1,1:已封口:2,2:已封口:3,3:已封口:4,4:已封口:5,5:已封口:6
+  [PASS] 满卡时六个活号为 1..6 — [1, 2, 3, 4, 5, 6]
+  [PASS] 第一次盖最旧 → 被盖的是序号1（段id=1，槽0） — covered={'slot_no': 0, 'state': '已封口', 'seq': 1, 'frames': 4, 'index_state': '已提交', 'segment_id': 1}
+  记录：被盖段 id=1 序号=1；新段 id=7 序号=7 槽=0
+  [PASS] 新段序号 = 盖旧前本机最大序号 + 1（只增，被盖号退役） — new_seq=7, max_seq_before_cover=6
+  [PASS] 新号没有复用被盖的旧号 1 — new=7 covered=1
+  [PASS] 新段已封口且索引已提交 — state=已封口 index=已提交
+  [PASS] 圆盘槽0已换成新号并指向新段 — slot0={'slot_no': 0, 'state': '已封口', 'seq': 7, 'frames': 4, 'index_state': '已提交', 'segment_id': 7}
+  [PASS] 圆盘六个槽仍各有一个片段（槽数互认） — [(0, 7, 7), (1, 2, 2), (2, 3, 3), (3, 4, 4), (4, 5, 5), (5, 6, 6)]
+  [PASS] 被盖旧段行 state=已覆盖 / index_state=作废 — {'id': 1, 'camera_id': 1, 'slot_no': 0, 'seq': 1, 'state': '已覆盖', 'frames': 4, 'index_state': '作废', 'opened_at': '2026-12-01T01:00:00Z', 'sealed_at': '2026-12-01T01:04:00Z', 'camera_name': '前挡', '册类': '作废段'}
+  [PASS] 被盖旧段序号仍保留为 1（册上可追溯） — old seq=1
+  [PASS] 被盖段存在索引行 — index lines for 1: [{'id': 1, 'segment_id': 1, 'state': '作废', 'at': '2026-12-01T22:43:22Z', 'seq': 1, 'slot_no': 0, 'seg_state': '已覆盖', 'frames': 4, 'camera_name': '前挡'}]
+  [PASS] 作废索引行 id=1 状态=作废（不再是已提交） — state=作废
+  [PASS] 作废索引行 id=1 指向被盖旧段 id=1，不指向活段 id=7 — segment_id=1 seq=1 seg_state=已覆盖
+  [PASS] 不存在仍写“已提交”的旧段索引行 — 残留=[]
+  [PASS] 片段详情接口 /片段/{旧段id} 可用 — status=200 detail={'id': 1, 'camera_id': 1, 'slot_no': 0, 'seq': 1, 'state': '已覆盖', 'frames': 4, 'index_state': '作废', 'opened_at': '2026-12-01T01:00:00Z', 'sealed_at': '2026-12-01T01:04:00Z', 'camera_name': '前挡', 'camera_mount': '前风挡', 'camera_rec_state': '录制中', 'card_label': '前卡', 'slot_count': 6, '册类': '作废段', 'index_lines': [{'id': 1, 'segment_id': 1, 'state': '作废', 'at': '2026-12-01T22:43:22Z'}], '接替段': {'id': 7, 'camera_id': 1, 'slot_no': 0, 'seq': 7, 'state': '已封口', 'index_state': '已提交', 'frames': 4}}
+  [PASS] 详情落点就是被盖旧段（id/seq/状态一致） — detail id=1 seq=1 state=已覆盖 idx=作废
+  [PASS] 详情里的作废索引行同样指向本段 — [{'id': 1, 'segment_id': 1, 'state': '作废', 'at': '2026-12-01T22:43:22Z'}]
+  [PASS] 详情同时能指认同槽接替的新段（但主落点是旧段） — 接替段={'id': 7, 'camera_id': 1, 'slot_no': 0, 'seq': 7, 'state': '已封口', 'index_state': '已提交', 'frames': 4}
+  [PASS] 卡面前卡 已封口=6（覆盖是替换不是增槽） — {'id': 1, 'camera_id': 1, 'label': '前卡', 'slot_count': 6, 'camera_name': '前挡', 'rec_state': '录制中', 'sealed': 6, 'writing': 0, 'holes': 0}
+
+==== 脚本1 · 满卡后再封一段的新号: 21/21 通过 ====
+结果：全部通过（绿）。
+
+############################################################
+# 运行 seq_02_double_cover_no_collision.py
+############################################################
+  [PASS] 准备封口得到序号 3 — got seq=3 id=3
+  [PASS] 准备封口得到序号 4 — got seq=4 id=4
+  [PASS] 准备封口得到序号 5 — got seq=5 id=5
+  [PASS] 准备后前挡五槽已封口、槽5空 — [(0, '已封口', 1), (1, '已封口', 2), (2, '已封口', 3), (3, '已封口', 4), (4, '已封口', 5), (5, '空', None)]
+  [PASS] 此刻还没有任何作废段 — void=set()
+  三次封口#1: 三次封口#1 填满最后一槽 → 新段 id=6 seq=6 slot=5
+  [PASS] #1 封口号为 6 — got 6
+  [PASS] #1 只是填满空槽，没有盖旧 — newly_void=set() slot=5
+  三次封口#2: 三次封口#2 第一次盖最旧 → 新段 id=7 seq=7 slot=0
+  [PASS] #2 封口号为 7 — got 7
+  [PASS] #2 恰好盖掉旧段 id=1 — newly_void={1}
+  [PASS] #2 被盖段序号=1 且状态已作废 — old={'id': 1, 'camera_id': 1, 'slot_no': 0, 'seq': 1, 'state': '已覆盖', 'frames': 4, 'index_state': '作废', 'opened_at': '2026-12-01T01:00:00Z', 'sealed_at': '2026-12-01T01:04:00Z', 'camera_name': '前挡', '册类': '作废段'}
+  [PASS] #2 后活段序号集合无重复 — [7, 6, 5, 4, 3, 2]
+  [PASS] #2 新号 7 与活段不撞 — [7, 6, 5, 4, 3, 2]
+  三次封口#3: 三次封口#3 第二次盖最旧 → 新段 id=8 seq=8 slot=1
+  [PASS] #3 封口号为 8 — got 8
+  [PASS] #3 恰好盖掉旧段 id=2 — newly_void={2}
+  [PASS] #3 被盖段序号=2 且状态已作废 — old={'id': 2, 'camera_id': 1, 'slot_no': 1, 'seq': 2, 'state': '已覆盖', 'frames': 4, 'index_state': '作废', 'opened_at': '2026-12-01T01:04:00Z', 'sealed_at': '2026-12-01T01:08:00Z', 'camera_name': '前挡', '册类': '作废段'}
+  [PASS] #3 后活段序号集合无重复 — [8, 7, 6, 5, 4, 3]
+  [PASS] #3 新号 8 与活段不撞 — [8, 7, 6, 5, 4, 3]
+  [PASS] 脚本记下三次封口的号 [6,7,8] 且两两不同 — [6, 7, 8]
+  [PASS] 圆盘六槽全部已封口 — [(0, 7, 7), (1, 8, 8), (2, 3, 3), (3, 4, 4), (4, 5, 5), (5, 6, 6)]
+  [PASS] 圆盘活号集合 = {3,4,5,6,7,8}，两两不同 — [3, 4, 5, 6, 7, 8]
+  [PASS] 作废段恰好是序号 1、2 两行 — [(2, 2, '已覆盖'), (1, 1, '已覆盖')]
+  [PASS] 被盖号 {1,2} 不出现在任何活段行 — living=[3, 4, 5, 6, 7, 8]
+  [PASS] 作废行 id=2 index_state=作废 — {'id': 2, 'camera_id': 1, 'slot_no': 1, 'seq': 2, 'state': '已覆盖', 'frames': 4, 'index_state': '作废', 'opened_at': '2026-12-01T01:04:00Z', 'sealed_at': '2026-12-01T01:08:00Z', 'camera_name': '前挡', '册类': '作废段'}
+  [PASS] 作废行 id=1 index_state=作废 — {'id': 1, 'camera_id': 1, 'slot_no': 0, 'seq': 1, 'state': '已覆盖', 'frames': 4, 'index_state': '作废', 'opened_at': '2026-12-01T01:00:00Z', 'sealed_at': '2026-12-01T01:04:00Z', 'camera_name': '前挡', '册类': '作废段'}
+  [PASS] 序号1旧段(id=1)有索引行
+  [PASS] 作废索引行(id=1) 状态=作废 且指向旧段1 — line={'id': 1, 'segment_id': 1, 'state': '作废', 'at': '2026-12-01T22:43:29Z', 'seq': 1, 'slot_no': 0, 'seg_state': '已覆盖', 'frames': 4, 'camera_name': '前挡'}
+  [PASS] 旧段1没有残留“已提交”索引
+  [PASS] 序号2旧段(id=2)有索引行
+  [PASS] 作废索引行(id=2) 状态=作废 且指向旧段2 — line={'id': 2, 'segment_id': 2, 'state': '作废', 'at': '2026-12-01T22:43:30Z', 'seq': 2, 'slot_no': 1, 'seg_state': '已覆盖', 'frames': 4, 'camera_name': '前挡'}
+  [PASS] 旧段2没有残留“已提交”索引
+  [PASS] 槽0 圆盘号7 能指认片段册 id=7 — row={'id': 7, 'camera_id': 1, 'slot_no': 0, 'seq': 7, 'state': '已封口', 'frames': 4, 'index_state': '已提交', 'opened_at': '2026-12-01T22:43:29Z', 'sealed_at': '2026-12-01T22:43:30Z', 'camera_name': '前挡', '册类': '活段'}
+  [PASS] 槽1 圆盘号8 能指认片段册 id=8 — row={'id': 8, 'camera_id': 1, 'slot_no': 1, 'seq': 8, 'state': '已封口', 'frames': 4, 'index_state': '已提交', 'opened_at': '2026-12-01T22:43:30Z', 'sealed_at': '2026-12-01T22:43:31Z', 'camera_name': '前挡', '册类': '活段'}
+  [PASS] 槽2 圆盘号3 能指认片段册 id=3 — row={'id': 3, 'camera_id': 1, 'slot_no': 2, 'seq': 3, 'state': '已封口', 'frames': 4, 'index_state': '已提交', 'opened_at': '2026-12-01T22:43:26Z', 'sealed_at': '2026-12-01T22:43:26Z', 'camera_name': '前挡', '册类': '活段'}
+  [PASS] 槽3 圆盘号4 能指认片段册 id=4 — row={'id': 4, 'camera_id': 1, 'slot_no': 3, 'seq': 4, 'state': '已封口', 'frames': 4, 'index_state': '已提交', 'opened_at': '2026-12-01T22:43:26Z', 'sealed_at': '2026-12-01T22:43:27Z', 'camera_name': '前挡', '册类': '活段'}
+  [PASS] 槽4 圆盘号5 能指认片段册 id=5 — row={'id': 5, 'camera_id': 1, 'slot_no': 4, 'seq': 5, 'state': '已封口', 'frames': 4, 'index_state': '已提交', 'opened_at': '2026-12-01T22:43:27Z', 'sealed_at': '2026-12-01T22:43:28Z', 'camera_name': '前挡', '册类': '活段'}
+  [PASS] 槽5 圆盘号6 能指认片段册 id=6 — row={'id': 6, 'camera_id': 1, 'slot_no': 5, 'seq': 6, 'state': '已封口', 'frames': 4, 'index_state': '已提交', 'opened_at': '2026-12-01T22:43:29Z', 'sealed_at': '2026-12-01T22:43:29Z', 'camera_name': '前挡', '册类': '活段'}
+  [PASS] 所有索引行都能指认到片段册片段 — orphan=set()
+
+  三次封口记录：
+    #1 seq=6 segment_id=6 slot=5 (三次封口#1 填满最后一槽)
+    #2 seq=7 segment_id=7 slot=0 (三次封口#2 第一次盖最旧)
+    #3 seq=8 segment_id=8 slot=1 (三次封口#3 第二次盖最旧)
+  盖旧事件： [{'step': 2, 'covered_id': 1, 'covered_seq': 1, 'new_id': 7, 'new_seq': 7}, {'step': 3, 'covered_id': 2, 'covered_seq': 2, 'new_id': 8, 'new_seq': 8}]
+
+==== 脚本2 · 连盖两次不撞号: 37/37 通过 ====
+结果：全部通过（绿）。
+
+############################################################
+# 运行 seq_03_rear_independent_numbering.py
+############################################################
+  [PASS] 后卡是 4 槽、前卡是 6 槽 — {1: 6, 2: 4}
+  [PASS] 前置：前挡第一次盖旧新号=7 — seq=7
+  [PASS] 前置：前挡当前活号含 7 且不含被盖的 1 — [(0, 7, '已封口'), (1, 2, '已封口'), (2, 3, '已封口'), (3, 4, '已封口'), (4, 5, '已封口'), (5, 6, '已封口')]
+  [PASS] 后挡此前没有任何片段 — rear rows=[]
+  后挡第一次自封：id=8 seq=1 slot=0 state=已封口
+  [PASS] 后挡首段序号 = 后挡自己最大号+1 = 1（不抄前挡的 7） — rear={'id': 8, 'camera_id': 2, 'slot_no': 0, 'seq': 1, 'state': '已封口', 'frames': 4, 'index_state': '已提交', 'opened_at': '2026-12-01T22:43:40Z', 'sealed_at': '2026-12-01T22:43:40Z'}
+  [PASS] 圆盘（后挡）槽0显示后挡自己的号 1 与段 id — {'slot_no': 0, 'state': '已封口', 'seq': 1, 'frames': 4, 'index_state': '已提交', 'segment_id': 8}
+  [PASS] 后挡全部行的最大序号就是 1（作用域仅限后挡） — [(8, 1, '已封口')]
+  [PASS] 前挡历史最大号已到 7，但后挡取号不看全局最大 — global_max=7 rear_seq=1
+  前挡第二次盖旧新段：id=9 seq=8
+  [PASS] 前挡第二次盖旧新号 = 前挡自己最大号+1 = 8 — got 8
+  [PASS] 前挡活段序号两两不同 = {3,4,5,6,7,8} — [3, 4, 5, 6, 7, 8]
+  [PASS] 前挡第二次盖旧后，后挡仍只有序号 1 的活段，号没跟着跳 — [(8, 1, '已封口')]
+  后挡第二次自封：id=10 seq=2 slot=1
+  [PASS] 后挡第二段序号 = 后挡最大号1+1 = 2（仍不抄前挡的 8） — rear2={'id': 10, 'camera_id': 2, 'slot_no': 1, 'seq': 2, 'state': '已封口', 'frames': 4, 'index_state': '已提交', 'opened_at': '2026-12-01T22:43:42Z', 'sealed_at': '2026-12-01T22:43:43Z'}
+  [PASS] 后挡活段序号集合 [1,2] 内部无撞号 — [2, 1]
+  [PASS] 两台各自编号、互不挪用：前挡 {3..8}，后挡 {1,2} — front=[3, 4, 5, 6, 7, 8] rear=[1, 2]
+  [PASS] 后挡圆盘 4 槽位齐全，槽0/1 分别指认后挡段 id — [(0, 1, 8), (1, 2, 10), (2, None, None), (3, None, None)]
+
+==== 脚本3 · 后挡序号按本机最大号独立往下走: 15/15 通过 ====
+结果：全部通过（绿）。
+
+############################################################
+# 运行 seq_04_mid_cover_break_rollback.py
+############################################################
+  [PASS] 准备完成：前挡六槽全部已封口，号 1..6 — [(0, 1, '已封口', 1), (1, 2, '已封口', 2), (2, 3, '已封口', 3), (3, 4, '已封口', 4), (4, 5, '已封口', 5), (5, 6, '已封口', 6)]
+  准备后圆盘： [(0, 1, '已封口', 1), (1, 2, '已封口', 2), (2, 3, '已封口', 3), (3, 4, '已封口', 4), (4, 5, '已封口', 5), (5, 6, '已封口', 6)]
+  事务内 alloc_slot 已盖旧，返回槽 0；此刻注入断开
+  [PASS] 盖旧步骤选中并返回最旧段槽 0 — slot=0
+  [PASS] 断开异常被注入并由 db() 上下文触发回滚 — 未捕获到注入异常
+  [PASS] 被盖候选旧段 id=1 仍是 已封口 / 已提交，序号仍为 1 — state=已封口 index=已提交 seq=1
+  [PASS] 旧段索引行仍是 已提交（作废更新随回滚撤销） — [{'id': 1, 'segment_id': 1, 'state': '已提交', 'at': '2026-12-01T01:04:00Z'}]
+  [PASS] 圆盘槽 0 仍是原段 id=1、号 1、已封口 — {'slot_no': 0, 'state': '已封口', 'seq': 1, 'frames': 4, 'index_state': '已提交', 'segment_id': 1}
+  [PASS] 前挡仍是 6 个段，没有新段被插进来占号 — count=6
+  [PASS] 最大序号仍是 6，新号 7 没有被占上 — MAX(seq)=6
+  [PASS] 没有任何 seq>=7 的段 — []
+  [PASS] 没有留下任何 已覆盖/作废 半成品行 — covered=0
+  [PASS] 圆盘六槽号仍是 1..6 且互不重复 — [1, 2, 3, 4, 5, 6]
+  [PASS] 中断恢复后首次盖旧的新段仍按 MAX+1 拿到 7 — new_id=7 new_seq=7 state=已封口
+  [PASS] 恢复后旧段 id=1 这才正式变为 已覆盖/作废 — state=已覆盖 index=作废
+  [PASS] 恢复后圆盘槽0 指向新段 id=7/号7 — {'slot_no': 0, 'state': '已封口', 'seq': 7, 'frames': 4, 'index_state': '已提交', 'segment_id': 7}
+
+  隔离库（可复查）：/tmp/rr-seq04-zh1nnos7/reelring.db
+
+==== 脚本4 · 盖到一半断开后旧段仍在、新号未占: 14/14 通过 ====
+结果：全部通过（绿）。
+
+############################################################
+# 运行 seq_05_restart_persistence.py
+############################################################
+  三次关键封口号：[6, 7, 8]（满槽6 / 首盖新7 / 次盖新8）
+  后挡在第二次盖之前自封：id=8 seq=1
+  [PASS] 局面序号符合规矩：三次封口 [6,7,8] — [6, 7, 8]
+  [PASS] 第一次盖旧新段=7 且后挡自封号=1（不抄前挡） — c1=7 rear=1
+  [PASS] 第二次盖旧新段=8 — 8
+  [PASS] 库文件已落盘 — /tmp/rr-seq05-kqobkyiq/reelring.db
+  [PASS] 重启后片段行（id/机位/号/槽/状态/索引）完全一致 — before=[(1, 1, 1, 0, '已覆盖', '作废'), (2, 1, 2, 1, '已覆盖', '作废'), (3, 1, 3, 2, '已封口', '已提交'), (4, 1, 4, 3, '已封口', '已提交'), (5, 1, 5, 4, '已封口', '已提交'), (6, 1, 6, 5, '已封口', '已提交'), (7, 1, 7, 0, '已封口', '已提交'), (8, 2, 1, 0, '已封口', '已提交'), (9, 1, 8, 1, '已封口', '已提交')]
+after =[(1, 1, 1, 0, '已覆盖', '作废'), (2, 1, 2, 1, '已覆盖', '作废'), (3, 1, 3, 2, '已封口', '已提交'), (4, 1, 4, 3, '已封口', '已提交'), (5, 1, 5, 4, '已封口', '已提交'), (6, 1, 6, 5, '已封口', '已提交'), (7, 1, 7, 0, '已封口', '已提交'), (8, 2, 1, 0, '已封口', '已提交'), (9, 1, 8, 1, '已封口', '已提交')]
+  [PASS] 重启后索引行（id/指向段/状态/号）完全一致 — before=[(1, 1, '作废', 1), (2, 2, '作废', 2), (3, 3, '已提交', 3), (4, 4, '已提交', 4), (5, 5, '已提交', 5), (6, 6, '已提交', 6), (7, 7, '已提交', 7), (8, 8, '已提交', 1), (9, 9, '已提交', 8)]
+after =[(1, 1, '作废', 1), (2, 2, '作废', 2), (3, 3, '已提交', 3), (4, 4, '已提交', 4), (5, 5, '已提交', 5), (6, 6, '已提交', 6), (7, 7, '已提交', 7), (8, 8, '已提交', 1), (9, 9, '已提交', 8)]
+  [PASS] 重启后圆盘槽位指认完全一致（前+后） — front=[(0, 7, 7, '已封口'), (1, 8, 9, '已封口'), (2, 3, 3, '已封口'), (3, 4, 4, '已封口'), (4, 5, 5, '已封口'), (5, 6, 6, '已封口')] rear=[(0, 1, 8, '已封口'), (1, None, None, '空'), (2, None, None, '空'), (3, None, None, '空')]
+  [PASS] 重启后前挡活号仍是 {3,4,5,6,7,8} 且两两不同 — [3, 4, 5, 6, 7, 8]
+  [PASS] 重启后后挡活号仍是 [1] — [1]
+  [PASS] 重启后作废索引仍指向被盖旧段 id=1（seq=1）且状态作废 — [{'id': 1, 'segment_id': 1, 'state': '作废', 'at': '2026-12-01T22:43:51Z', 'seq': 1, 'slot_no': 0, 'seg_state': '已覆盖', 'frames': 4, 'camera_name': '前挡'}]
+  [PASS] 重启后作废索引仍指向被盖旧段 id=2（seq=2）且状态作废 — [{'id': 2, 'segment_id': 2, 'state': '作废', 'at': '2026-12-01T22:43:53Z', 'seq': 2, 'slot_no': 1, 'seg_state': '已覆盖', 'frames': 4, 'camera_name': '前挡'}]
+  [PASS] 重启后 /片段/1 仍落到被盖旧段（seq1/已覆盖/作废） — status=200 detail={'id': 1, 'camera_id': 1, 'slot_no': 0, 'seq': 1, 'state': '已覆盖', 'frames': 4, 'index_state': '作废', 'opened_at': '2026-12-01T01:00:00Z', 'sealed_at': '2026-12-01T01:04:00Z', 'camera_name': '前挡', 'camera_mount': '前风挡', 'camera_rec_state': '录制中', 'card_label': '前卡', 'slot_count': 6, '册类': '作废段', 'index_lines': [{'id': 1, 'segment_id': 1, 'state': '作废', 'at': '2026-12-01T22:43:51Z'}], '接替段': {'id': 7, 'camera_id': 1, 'slot_no': 0, 'seq': 7, 'state': '已封口', 'index_state': '已提交', 'frames': 4}}
+  [PASS] 直接读库：作废段仍是 id1/seq1、id2/seq2 — [{'id': 1, 'seq': 1, 'state': '已覆盖', 'index_state': '作废'}, {'id': 2, 'seq': 2, 'state': '已覆盖', 'index_state': '作废'}]
+  [PASS] 直接读库：作废索引指向 segment_id 1 与 2 — [{'segment_id': 1, 'state': '作废'}, {'segment_id': 2, 'state': '作废'}]
+
+  持久化库：/tmp/rr-seq05-kqobkyiq/reelring.db
+
+==== 脚本5 · 停库重启后序号与作废指向持久化: 14/14 通过 ====
+结果：全部通过（绿）。
+
+############################################################
+# 运行 seq_06_not_full_max_plus_one.py
+############################################################
+  [PASS] A 前置：前挡只有种子两段占槽，卡未满 — [(0, '已封口', 1), (1, '已封口', 2), (2, '空', None), (3, '空', None), (4, '空', None), (5, '空', None)]
+  A 卡未满新段：id=3 seq=3 slot=2
+  [PASS] A 卡未满新段号 = 本机最大号2+1 = 3 — got 3
+  [PASS] A 新段落进第一个空槽 2（不是复用槽0/1 的旧号） — slot=2
+  [PASS] A 新段正常封口/提交 — {'id': 3, 'camera_id': 1, 'slot_no': 2, 'seq': 3, 'state': '已封口', 'frames': 4, 'index_state': '已提交', 'opened_at': '2026-12-01T22:43:57Z', 'sealed_at': '2026-12-01T22:43:58Z'}
+  [PASS] A 全程没有盖旧/作废段（未满不触发覆盖） — [(3, 3, '已封口', '已提交'), (2, 2, '已封口', '已提交'), (1, 1, '已封口', '已提交')]
+  [PASS] A 序号序列是单调前缀 [1,2,3]，无复用、无撞号 — [(3, 3), (2, 2), (1, 1)]
+  [PASS] A 圆盘仍有 3 个空槽（卡确实未满） — [(0, '已封口', 1), (1, '已封口', 2), (2, '已封口', 3), (3, '空', None), (4, '空', None), (5, '空', None)]
+  [PASS] A 卡面计数：前卡 已封口=3 — {'id': 1, 'camera_id': 1, 'label': '前卡', 'slot_count': 6, 'camera_name': '前挡', 'rec_state': '录制中', 'sealed': 3, 'writing': 0, 'holes': 0}
+  [PASS] A 继续补封：号依次为 4、5（MAX+1，不回头复用） — 4@3, 5@4
+  [PASS] A 此时仍有 1 个空槽、零作废
+  [PASS] B 新机位自带 4 槽卡 — {'id': 3, 'name': '侧挡测试', 'mount': '侧向', 'rec_state': '停录'}
+  [PASS] B 新卡槽数=4 — {'id': 3, 'camera_id': 3, 'label': '侧挡测试卡', 'slot_count': 4, 'camera_name': '侧挡测试', 'rec_state': '停录', 'sealed': 0, 'writing': 0, 'holes': 0}
+  B 新机位两段：seq=1@0, seq=2@1
+  [PASS] B 空卡首段号 = 该机最大号0+1 = 1 — {'id': 6, 'camera_id': 3, 'slot_no': 0, 'seq': 1, 'state': '已封口', 'frames': 4, 'index_state': '已提交', 'opened_at': '2026-12-01T22:44:00Z', 'sealed_at': '2026-12-01T22:44:01Z'}
+  [PASS] B 第二段号 = 该机最大号1+1 = 2（不抄前挡的 5） — {'id': 7, 'camera_id': 3, 'slot_no': 1, 'seq': 2, 'state': '已封口', 'frames': 4, 'index_state': '已提交', 'opened_at': '2026-12-01T22:44:01Z', 'sealed_at': '2026-12-01T22:44:02Z'}
+  [PASS] B 新卡未满（还空 2 槽）且零作废、号无重复 — [(2, '已封口'), (1, '已封口')]
+  [PASS] 全场（含前挡未满段与新机位）没有任何提前盖旧/复用 — void=[]
+
+==== 脚本6 · 卡未满时新段仍只加一，不许提前复用: 16/16 通过 ====
+结果：全部通过（绿）。
+
+############################################################
+# 运行 seq_07_registry_void_click_lands_old.py
+############################################################
+  [PASS] 局面构造：三次封口 [6,7,8] — {'three_seals': [{'step': 1, 'seg_id': 6, 'seq': 6, 'slot': 5}, {'step': 2, 'seg_id': 7, 'seq': 7, 'slot': 0}, {'step': 3, 'seg_id': 8, 'seq': 8, 'slot': 1}], 'covers': [{'covered_id': 1, 'covered_seq': 1, 'new_id': 7, 'new_seq': 7}, {'covered_id': 2, 'covered_seq': 2, 'new_id': 8, 'new_seq': 8}]}
+  [PASS] 全量册可按状态分成活段/作废段 — void=[2, 1] living=[8, 7, 6, 5, 4, 3]
+  [PASS] ?scope=活段 只返回活段（无 已覆盖/作废） — n=6 rows=[(8, '已封口'), (7, '已封口'), (6, '已封口'), (5, '已封口'), (4, '已封口'), (3, '已封口')]
+  [PASS] ?scope=作废段 只返回作废段 id=1,2 — rows=[(2, 2, '已覆盖', '作废'), (1, 1, '已覆盖', '作废')]
+  [PASS] 点开作废行 id=1 → 详情接口 200 — status=200 detail={'id': 1, 'camera_id': 1, 'slot_no': 0, 'seq': 1, 'state': '已覆盖', 'frames': 4, 'index_state': '作废', 'opened_at': '2026-12-01T01:00:00Z', 'sealed_at': '2026-12-01T01:04:00Z', 'camera_name': '前挡', 'camera_mount': '前风挡', 'camera_rec_state': '录制中', 'card_label': '前卡', 'slot_count': 6, '册类': '作废段', 'index_lines': [{'id': 1, 'segment_id': 1, 'state': '作废', 'at': '2026-12-01T22:44:10Z'}], '接替段': {'id': 7, 'camera_id': 1, 'slot_no': 0, 'seq': 7, 'state': '已封口', 'index_state': '已提交', 'frames': 4}}
+  [PASS] 落点是被盖旧段本身：id=1 seq=1 已覆盖/作废 — detail id=1 seq=1 state=已覆盖
+  [PASS] 详情的索引清单里作废行指向本段 id=1 — [{'id': 1, 'segment_id': 1, 'state': '作废', 'at': '2026-12-01T22:44:10Z'}]
+  [PASS] 详情把同槽新段 id=7/seq=7 标为接替段（可互认但不是落点） — 接替段={'id': 7, 'camera_id': 1, 'slot_no': 0, 'seq': 7, 'state': '已封口', 'index_state': '已提交', 'frames': 4}
+  [PASS] 作废行落点 id=1 ≠ 新段 id=7
+  [PASS] 点开作废行 id=2 → 详情接口 200 — status=200 detail={'id': 2, 'camera_id': 1, 'slot_no': 1, 'seq': 2, 'state': '已覆盖', 'frames': 4, 'index_state': '作废', 'opened_at': '2026-12-01T01:04:00Z', 'sealed_at': '2026-12-01T01:08:00Z', 'camera_name': '前挡', 'camera_mount': '前风挡', 'camera_rec_state': '录制中', 'card_label': '前卡', 'slot_count': 6, '册类': '作废段', 'index_lines': [{'id': 2, 'segment_id': 2, 'state': '作废', 'at': '2026-12-01T22:44:12Z'}], '接替段': {'id': 8, 'camera_id': 1, 'slot_no': 1, 'seq': 8, 'state': '已封口', 'index_state': '已提交', 'frames': 4}}
+  [PASS] 落点是被盖旧段本身：id=2 seq=2 已覆盖/作废 — detail id=2 seq=2 state=已覆盖
+  [PASS] 详情的索引清单里作废行指向本段 id=2 — [{'id': 2, 'segment_id': 2, 'state': '作废', 'at': '2026-12-01T22:44:12Z'}]
+  [PASS] 详情把同槽新段 id=8/seq=8 标为接替段（可互认但不是落点） — 接替段={'id': 8, 'camera_id': 1, 'slot_no': 1, 'seq': 8, 'state': '已封口', 'index_state': '已提交', 'frames': 4}
+  [PASS] 作废行落点 id=2 ≠ 新段 id=8
+  [PASS] 首盖新段详情是活段 id=7/seq7/已提交 — {'id': 7, 'camera_id': 1, 'slot_no': 0, 'seq': 7, 'state': '已封口', 'frames': 4, 'index_state': '已提交', 'opened_at': '2026-12-01T22:44:10Z', 'sealed_at': '2026-12-01T22:44:11Z', 'camera_name': '前挡', 'camera_mount': '前风挡', 'camera_rec_state': '录制中', 'card_label': '前卡', 'slot_count': 6, '册类': '活段', 'index_lines': [{'id': 7, 'segment_id': 7, 'state': '已提交', 'at': '2026-12-01T22:44:11Z'}], '接替段': None}
+  [PASS] 圆盘槽0 当前号7/段id=7（新号），与作废行 id=1 各指各的 — {'slot_no': 0, 'state': '已封口', 'seq': 7, 'frames': 4, 'index_state': '已提交', 'segment_id': 7}
+
+  册面分离：
+    活段： [(3, 3, '已封口'), (4, 4, '已封口'), (5, 5, '已封口'), (6, 6, '已封口'), (7, 7, '已封口'), (8, 8, '已封口')]
+    作废： [(1, 1, '已覆盖'), (2, 2, '已覆盖')]
+
+==== 脚本7 · 片段册活废分开与作废行落点: 16/16 通过 ====
+结果：全部通过（绿）。
+
+============================================================
+全部序号脚本通过（绿）。

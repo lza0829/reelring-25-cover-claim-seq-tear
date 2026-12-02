@@ -1,0 +1,53 @@
+浏览器环境: FONTCONFIG_FILE=/tmp/rr-run/fonts.conf
+  [PASS] 机位页 前挡 已点开录并显示录制中 — 前挡
+  [PASS] 机位页 后挡 已点开录并显示录制中 — 后挡
+  截图 → 01-cameras-recording.png
+  [PASS] 前挡补封 4 段，封口序号依次为 3,4,5,6 — [3, 4, 5, 6]
+  [PASS] 环面前挡六个槽都是已封口，圆盘号 1..6 — ['1', '2', '3', '4', '5', '6']
+  截图 → 02-front-six-sealed.png
+  [PASS] 第一次盖旧后新段封口序号=7 — id=7 seq=7
+  [PASS] 圆盘槽0换成新号7且链接指向 /segments/7 — seq0=7 href=/segments/7 chip=/segments/7
+  [PASS] 圆盘槽1仍是旧活号 2（第二次盖旧尚未发生） — slot1=2
+  截图 → 03-first-cover-disk.png
+  [PASS] 后挡在第二次前挡盖旧之前自封一段，后挡号=1（不抄前挡7） — id=8 seq=1 cam=2
+  [PASS] 后挡圆盘槽0显示自己的号 1，其余槽空 — ['1', '—', '—', '—']
+  截图 → 04-rear-seq1.png
+  [PASS] 第二次盖旧后新段封口序号=8 — id=9 seq=8
+  [PASS] 连盖两次关键三次封口的号=[6,7,8]，两两不同 — [6, 7, 8]
+  [PASS] 连盖两次后圆盘槽位号 [7,8,3,4,5,6]（槽0=新7/槽1=新8） — ['7', '8', '3', '4', '5', '6']
+  [PASS] 前挡活着的号 {3,4,5,6,7,8} 两两不同、无撞车 — [3, 4, 5, 6, 7, 8]
+  截图 → 05-second-cover-disk.png
+  [PASS] 册面分栏计数：活段 7（前6+后1）、作废段 2 — living='活段（7）' void='作废段（2）'
+  [PASS] 默认展示活段栏，行数=7 — n=7
+  [PASS] 活段栏里前挡号 {3..8}、后挡号 {1}，各机内部不撞 — front=[3, 4, 5, 6, 7, 8] rear=[1]
+  [PASS] 作废栏恰好两行：id=1/seq=1 与 id=2/seq=2；被盖号 1/2 只在作废行 — count=2
+  截图 → 06-registry-void-tab.png
+  [PASS] 点作废行(seq1) 后 URL=/segments/1 且详情 data-segment-id=1 — http://127.0.0.1:5173/segments/1
+  [PASS] 详情主序号是旧段 1（不是新段 7） — 序号 1
+  [PASS] 作废横幅明确指向被盖旧段 id=1 — 这是卡满时被盖掉的旧段：片段 id=1、序号 1已退役，文件状态「已覆盖」、索引「作废」。 本页就是作废行点开后的落点——指向被盖的本段，不是同槽刚封上的新段（接替段 id=7、序号 7）。
+  [PASS] 详情索引行 id=1 状态为作废且指向本段 — void_idx_count=1
+  [PASS] 同槽接替段链接是新段 /segments/7（互相指认但不是落点） — href=/segments/7 text=片段 id=7 · 序号 7 · 槽 0 ·
+已封口
+已提交
+→ 打开新段
+  截图 → 07-void-detail-id1.png
+  [FAIL] 接替段链接落到活段 id=7/序号7 且显示活段横幅 — id=1 seq=序号 7
+  截图 → 08-replacement-id7.png
+  [PASS] 作废行(seq2) 落点是旧段 id=2/序号2，其索引行作废，接替段 /segments/9（号8） — detail=2/序号 2 idx2=1 repl=/segments/9
+  截图 → 09-void-detail-id2.png
+  [PASS] 索引页作废索引行(id=1)序号链接指向 /segments/1（不是新段） — /segments/1
+  截图 → 10-index-void-link.png
+  [PASS] 后挡卡未满时再封一段，号按后挡最大号1+1=2（不提前复用旧号） — id=10 seq=2 slot=1
+  [PASS] 后挡圆盘槽0/1 为号1/2，槽2/3 仍空（卡确实未满） — ['1', '2', '—', '—']
+  截图 → 11-rear-not-full-seq2.png
+  [PASS] 终态册面：活段 8（前6+后2）、作废段 2 — living='活段（8）' void='作废段（2）'
+  [PASS] 终态活号：前挡 [3..8]、后挡 [1,2]，两机各自不撞、互不串号 — front=[3, 4, 5, 6, 7, 8] rear=[1, 2]
+  截图 → 12-registry-living-final.png
+  [PASS] 终态作废栏仍是 id=1/seq1、id=2/seq2 两行 — count=2
+  截图 → 13-registry-void-final.png
+  [browser] 浏览器进程断开
+
+==== 浏览器页面走查：29/30 通过 ====
+报告：/workspace/scripts/evidence/browser-walkthrough.json
+结果：页面走查红。
+  FAIL: 接替段链接落到活段 id=7/序号7 且显示活段横幅 — id=1 seq=序号 7
